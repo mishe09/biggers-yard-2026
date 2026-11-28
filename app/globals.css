@@ -1,26 +1,2619 @@
+
 @import "tailwindcss";
 
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #FFFF;
+  --foreground: #111111;
+  --yard-red: #FF0000;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.yard-site {
+  min-height: 100vh;
+  overflow: clip;
+}
+
+/* ==================================
+   NAVIGATION
+================================== */
+
+.yard-navbar {
+  position: relative;
+  z-index: 50;
+  background: white;
+}
+
+/* BIGGER'S YARD — RED ICONS */
+
+.yard-site svg:not(.yard-black-wave svg) {
+  color: #FF0000;
+  stroke: #FF0000;
+}
+
+/* Keep icons inside black buttons white */
+.yard-nav-book svg,
+.yard-book-button svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+.yard-nav-inner {
+  max-width: 1280px;
+  min-height: 90px;
+  margin: auto;
+  padding: 10px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.yard-logo-link {
+  flex-shrink: 0;
+}
+
+.yard-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.yard-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.yard-nav-link {
+  position: relative;
+  padding: 10px 0;
+  color: #111;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.yard-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #111;
+  transition: width 0.3s ease;
+}
+
+.yard-nav-link:hover::after,
+.yard-nav-link:focus-visible::after {
+  width: 100%;
+}
+
+.yard-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yard-nav-book,
+.yard-book-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #090909;
+  color: white;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.yard-nav-book {
+  padding: 14px 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.yard-nav-book:hover,
+.yard-book-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #0002;
+}
+
+.yard-menu-button {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: white;
+}
+
+.yard-mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 12px 22px;
+  background: white;
+  box-shadow: 0 18px 25px #0002;
+}
+
+.yard-mobile-nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+  color: #111;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ==================================
+   HERO LAYOUT
+================================== */
+
+.yard-hero {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  isolation: isolate;
+}
+
+.yard-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: auto;
+  padding: 20px 35px 98px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 34px;
+}
+
+.yard-hero-content {
+  position: relative;
+  z-index: 5;
+  min-width: 0;
+}
+
+/* ==================================
+   HERO HEADING
+================================== */
+
+.yard-hero-heading {
+  margin: 0;
+  font-size: clamp(2.5rem, 4vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+}
+
+.yard-heading-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.yard-christmas-word {
+  position: relative;
+  display: inline-block;
+}
+
+.yard-heading-at {
+  margin-left: 0.18em;
+}
+
+/* SANTA CAP ABOVE CH */
+
+.yard-santa-cap {
+  position: absolute;
+  z-index: 3;
+  width: 0.98em;
+  height: auto;
+  left: -0.04em;
+  bottom: calc(85%);
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+
+/* HOT RED BIGGER'S YARD */
+
+.yard-heading-highlight {
+  display: table;
+  margin-top: 7px;
+  padding: 9px 17px 13px;
+  border-radius: 14px;
+  background: var(--yard-red);
+  color: white;
+  font-weight: 900;
+  font-style: italic;
+  white-space: nowrap;
+  letter-spacing: -0.07em;
+}
+
+/* MAKURDI UNDER HEADING */
+
+.yard-city {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 17px;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+.yard-city svg {
+  flex-shrink: 0;
+}
+
+/* ==================================
+   DATE AND VENUE
+================================== */
+
+.yard-event-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.yard-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.yard-info-icon {
+  flex-shrink: 0;
+}
+
+.yard-info-item strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.yard-info-item span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.yard-info-divider {
+  width: 1px;
+  height: 43px;
+  flex-shrink: 0;
+  background: #999;
+}
+
+/* ==================================
+   BOOKING BUTTON
+================================== */
+
+.yard-book-button {
+  min-height: 54px;
+  margin-top: 27px;
+  padding: 15px 24px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.yard-book-button svg {
+  flex-shrink: 0;
+}
+
+/* ==================================
+   CIRCULAR HERO IMAGE
+================================== */
+
+.yard-hero-image-column {
+  position: relative;
+  align-self: center;
+  min-width: 0;
+}
+
+.yard-hero-art {
+  position: relative;
+  width: 100%;
+  max-width: 530px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.yard-art-background {
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: #f1f1f1;
+}
+
+.yard-art-ring {
+  position: absolute;
+  inset: 5%;
+  border: 1.5px dashed #bbb;
+  border-radius: 50%;
+}
+
+.yard-main-photo {
+  position: absolute;
+  inset: 14% 12%;
+  z-index: 2;
+  overflow: hidden;
+  border: 6px solid white;
+  border-radius: 50%;
+  box-shadow: 0 18px 50px #0002;
+}
+
+.yard-photo-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: yard-clockwise 40s linear infinite;
+}
+
+.yard-orbit-item {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 1;
+}
+
+.yard-orbit-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 4px solid white;
+  border-radius: 50%;
+  box-shadow: 0 5px 18px #0003;
+  animation: yard-counter 40s linear infinite;
+}
+
+.yard-orbit-1 {
+  top: 0;
+  left: 41.5%;
+}
+
+.yard-orbit-2 {
+  top: 41.5%;
+  right: 0;
+}
+
+.yard-orbit-3 {
+  bottom: 0;
+  left: 41.5%;
+}
+
+.yard-orbit-4 {
+  top: 41.5%;
+  left: 0;
+}
+
+@keyframes yard-clockwise {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes yard-counter {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ==================================
+   CHRISTMAS DECORATIONS
+================================== */
+
+.yard-decor,
+.yard-page-dot {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.yard-decor {
+  z-index: 4;
+}
+
+.yard-decor-1 {
+  top: 6%;
+  right: 13%;
+  width: 12px;
+  height: 12px;
+  background: #e52329;
+}
+
+.yard-decor-2 {
+  bottom: 12%;
+  right: 10%;
+  width: 9px;
+  height: 9px;
+  background: #555;
+}
+
+.yard-decor-3 {
+  top: 20%;
+  left: 7%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e52329;
+}
+
+.yard-decor-4 {
+  bottom: 10%;
+  left: 15%;
+  width: 10px;
+  height: 10px;
+  background: #aaa;
+}
+
+.yard-page-dot-1 {
+  top: 14%;
+  left: -30px;
+  width: 75px;
+  height: 75px;
+  border: 1px solid #ddd;
+}
+
+.yard-page-dot-2 {
+  top: 12%;
+  right: 4%;
+  width: 12px;
+  height: 12px;
+  background: #e52329;
+}
+
+.yard-page-dot-3 {
+  bottom: 25%;
+  left: 5%;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ddd;
+}
+
+/* ==================================
+   BLACK CURVED BASE
+================================== */
+
+.yard-black-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  height: 65px;
+  color: #111;
+  pointer-events: none;
+}
+
+.yard-black-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================================
+   ABOUT
+================================== */
+
+/* .yard-about {
+  padding: 72px 20px;
+  text-align: center;
+}
+
+.yard-eyebrow {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.27em;
+  color: #555;
+}
+
+.yard-about h2 {
+  margin-top: 15px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+}
+
+.yard-about > p:last-child {
+  max-width: 520px;
+  margin: 18px auto 0;
+  color: #555;
+  line-height: 1.8;
+} */
+
+/* ==========================================
+   BIGGER'S YARD - EDITORIAL ABOUT
+========================================== */
+
+.yard-about {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 90px 20px 115px;
+  background: var(--background);
+}
+
+.yard-about-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* RED ABOUT ICON */
+
+.yard-about-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 22px;
+  border: 1.5px solid #FF0000;
+  border-radius: 50%;
+  color: #FF0000;
+  background: transparent;
+}
+
+.yard-about-icon svg {
+  stroke: #FF0000;
+}
+
+/* ABOUT LABEL WITH SIDE LINES */
+
+.yard-about-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.yard-about-label > span:nth-child(2) {
+  color: #111111;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+}
+
+.yard-about-line {
+  width: 65px;
+  height: 1.5px;
+  background: #111111;
+}
+
+/* MAIN HEADING */
+
+.yard-about-heading {
+  margin: 0;
+  color: #111111;
+  font-size: clamp(2.2rem, 4.7vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+
+.yard-about-heading span {
+  color: #FF0000;
+}
+
+/* ==========================================
+   TWO-COLUMN EDITORIAL LAYOUT
+========================================== */
+
+.yard-about-editorial {
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 85px);
+  margin-top: 65px;
+  text-align: left;
+}
+
+/* LEFT SIDE - PHOTO */
+
+.yard-about-visual {
+  position: relative;
+  padding: 0 22px 25px 0;
+}
+
+.yard-about-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.16;
+  overflow: hidden;
+  border-radius: 12px;
+  transform: rotate(-2deg);
+  box-shadow: 0 22px 45px rgba(40, 25, 10, 0.18);
+}
+
+.yard-about-photo img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.yard-about-photo:hover img {
+  transform: scale(1.05);
+}
+
+/* RED EST. 2023 STAMP */
+
+.yard-about-stamp {
+  position: absolute;
+  z-index: 3;
+  top: -25px;
+  right: -8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  height: 108px;
+  border: 5px solid var(--background);
+  border-radius: 50%;
+  background: #FF0000;
+  color: white;
+  box-shadow: 0 9px 20px rgba(0, 0, 0, 0.12);
+  transform: rotate(12deg);
+}
+
+.yard-about-stamp span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.yard-about-stamp strong {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* PHOTO CAPTION */
+
+.yard-about-photo-caption {
+  display: block;
+  margin: 22px 0 0 14px;
+  color: #695542;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+}
+
+/* ==========================================
+   RIGHT SIDE - STORY
+========================================== */
+
+.yard-about-story {
+  position: relative;
+  isolation: isolate;
+  padding: 35px 0;
+}
+
+.yard-about-watermark {
+  position: absolute;
+  z-index: -1;
+  top: -45px;
+  right: -5px;
+  color: rgba(75, 45, 20, 0.065);
+  font-size: clamp(7rem, 13vw, 12rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  pointer-events: none;
+}
+
+.yard-about-story-label {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: #FF0000;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.yard-about-story h3 {
+  margin: 0 0 25px;
+  color: #111111;
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.13;
+  letter-spacing: -0.05em;
+}
+
+.yard-about-story h3 span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.045em;
+}
+
+.yard-about-story p {
+  max-width: 460px;
+  margin: 0 0 19px;
+  color: #40352B;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* RED LINE AND SIGNATURE */
+
+.yard-about-story-footer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 35px;
+}
+
+.yard-about-red-line {
+  width: 42px;
+  height: 3px;
+  flex-shrink: 0;
+  background: #FF0000;
+}
+
+.yard-about-story-footer > span:last-child {
+  color: #5E4836;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .yard-about-editorial {
+    gap: 35px;
+  }
+
+  .yard-about-stamp {
+    width: 90px;
+    height: 90px;
+  }
+
+  .yard-about-stamp strong {
+    font-size: 25px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .yard-about {
+    padding: 75px 20px 85px;
+  }
+
+  .yard-about-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 18px;
+  }
+
+  .yard-about-label {
+    gap: 13px;
+    margin-bottom: 18px;
+  }
+
+  .yard-about-line {
+    width: 45px;
+  }
+
+  .yard-about-heading {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+  }
+
+  /* STACK PHOTO AND STORY */
+
+  .yard-about-editorial {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .yard-about-visual {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 10px 20px 5px;
+  }
+
+  .yard-about-photo {
+    aspect-ratio: 1.25;
+    transform: rotate(-1.5deg);
+  }
+
+  .yard-about-stamp {
+    top: -20px;
+    right: -8px;
+    width: 85px;
+    height: 85px;
+    border-width: 4px;
+  }
+
+  .yard-about-stamp strong {
+    font-size: 24px;
+  }
+
+  .yard-about-photo-caption {
+    margin-top: 18px;
+  }
+
+  .yard-about-story {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px 0 0;
+  }
+
+  .yard-about-watermark {
+    top: -15px;
+    right: 0;
+    font-size: 8rem;
+  }
+
+  .yard-about-story h3 {
+    font-size: clamp(2rem, 7.5vw, 2.8rem);
+  }
+
+  .yard-about-story p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .yard-about-story-footer {
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .yard-about-stamp {
+    width: 75px;
+    height: 75px;
+  }
+
+  .yard-about-stamp strong {
+    font-size: 21px;
+  }
+
+  .yard-about-story-footer > span:last-child {
+    font-size: 9px;
+  }
+}
+
+/* ==================================
+   MEMORIES
+================================== */
+
+/* ==========================================
+   BIGGER'S YARD PREMIUM MEMORIES SECTION
+========================================== */
+
+.by-memories {
+  position: relative;
+  width: 100%;
+  padding: 20px 20px 105px;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.by-memories-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* PHOTO ICON ABOVE HEADING */
+
+.by-memories-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 62px;
+  height: 62px;
+
+  margin: 0 auto 21px;
+
+  color: #FF0000;
+  border: 1.5px solid #FF0000;
+  border-radius: 50%;
+
+  background: rgba(255, 0, 0, 0.045);
+}
+
+.by-memories-icon svg {
+  color: #FF0000;
+  stroke: #FF0000;
+}
+
+/* SMALL MEMORIES HEADING */
+
+.by-memories-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+
+  margin-bottom: 20px;
+}
+
+.by-memories-label > span:nth-child(2) {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.42em;
+  color: #111111;
+}
+
+.by-label-line {
+  display: block;
+  width: 90px;
+  height: 1.5px;
+  background: #111111;
+}
+
+/* MAIN TITLE */
+
+.by-memories-title {
+  margin: 0 auto;
+
+  font-size: clamp(2rem, 4.3vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  color: #111111;
+}
+
+/* DESCRIPTION */
+
+.by-memories-description {
+  max-width: 700px;
+  margin: 17px auto 0;
+
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #333333;
+}
+
+/* ==========================================
+   THREE CURVED PHOTOS
+========================================== */
+
+.by-gallery {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+
+  margin-top: 65px;
+  padding: 0 12px;
+}
+
+/* EACH IMAGE AND LABEL */
+
+.by-gallery-item {
+  flex: 1;
+  min-width: 0;
+  max-width: 335px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transition: transform 0.3s ease;
+}
+
+.by-gallery-photo {
+  position: relative;
+  width: 100%;
+  height: 215px;
+
+  overflow: hidden;
+  border-radius: 24px;
+
+  box-shadow: 0 9px 30px rgba(0, 0, 0, 0.10);
+
+  transition: box-shadow 0.3s ease;
+}
+
+.by-gallery-img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* LEFT PHOTO */
+
+.by-gallery-item-1 {
+  margin-top: 38px;
+  transform: rotate(-10deg);
+}
+
+/* CENTER PHOTO */
+
+.by-gallery-item-2 {
+  margin-top: 0;
+  transform: rotate(-2deg);
+}
+
+/* RIGHT PHOTO */
+
+.by-gallery-item-3 {
+  margin-top: 38px;
+  transform: rotate(10deg);
+}
+
+/* HOVER */
+
+.by-gallery-item:hover {
+  transform: translateY(-9px) rotate(0deg);
+  z-index: 5;
+}
+
+.by-gallery-item:hover .by-gallery-photo {
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.17);
+}
+
+.by-gallery-item:hover .by-gallery-img {
+  transform: scale(1.06);
+}
+
+/* EDITION LABEL UNDER EACH PHOTO */
+
+.by-edition-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 13px;
+  padding: 9px 21px;
+
+  border: 1.5px solid #111111;
+  border-radius: 999px;
+
+  background: var(--background);
+  color: #111111;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   CURVED DOTTED LINE
+========================================== */
+
+.by-gallery-arc {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  margin: -3px auto 0;
+
+  color: #777777;
+  pointer-events: none;
+}
+
+.by-gallery-arc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   BOTTOM MESSAGE
+========================================== */
+
+.by-memories-message {
+  margin: 15px auto 0;
+  max-width: 700px;
+
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #111111;
+}
+
+/* ==========================================
+   TICKET BUTTON
+========================================== */
+
+.by-memories-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  margin-top: 36px;
+  padding: 19px 28px;
+
+  background: #0a0a0a;
+  color: #ffffff;
+
+  border-radius: 999px;
+
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.by-memories-button svg {
+  color: white !important;
+  stroke: white !important;
+  flex-shrink: 0;
+}
+
+.by-memories-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 950px) {
+  .by-gallery {
+    gap: 20px;
+  }
+
+  .by-gallery-photo {
+    height: 180px;
+  }
+
+  .by-edition-label {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .by-memories {
+    padding: 65px 0 75px;
+  }
+
+  .by-memories-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 18px;
+  }
+
+  .by-memories-label {
+    gap: 13px;
+    margin-bottom: 17px;
+  }
+
+  .by-memories-label > span:nth-child(2) {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+  }
+
+  .by-label-line {
+    width: 45px;
+  }
+
+  .by-memories-title {
+    max-width: 450px;
+    padding: 0 20px;
+    font-size: clamp(2rem, 7.5vw, 2.8rem);
+  }
+
+  .by-memories-description {
+    padding: 0 22px;
+    font-size: 14px;
+  }
+
+  .by-desktop-break {
+    display: none;
+  }
+
+  /* SWIPEABLE PHOTO GALLERY */
+
+  .by-gallery {
+    justify-content: flex-start;
+    align-items: center;
+
+    gap: 20px;
+    margin-top: 36px;
+    padding: 15px 11vw 20px;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 11vw;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .by-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .by-gallery-item {
+    flex: 0 0 78vw;
+    max-width: 340px;
+    margin-top: 0;
+
+    transform: none !important;
+    scroll-snap-align: center;
+  }
+
+  .by-gallery-photo {
+    height: 230px;
+    border-radius: 20px;
+  }
+
+  .by-edition-label {
+    margin-top: 15px;
+    font-size: 14px;
+    padding: 10px 18px;
+  }
+
+  .by-gallery-arc {
+    display: none;
+  }
+
+  .by-memories-message {
+    margin-top: 22px;
+    padding: 0 20px;
+    font-size: 1.3rem;
+  }
+
+  .by-memories-button {
+    gap: 10px;
+    margin-top: 27px;
+    padding: 16px 19px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .by-gallery-photo {
+    height: 200px;
+  }
+
+  .by-memories-button {
+    font-size: 12px;
+    padding: 15px 14px;
+  }
+}
+
+
+
+
+
+
+
+
+.yard-memories {
+  overflow: hidden;
+  padding: 85px 22px 95px;
+  background: #fafafa;
+}
+
+.yard-memories-inner {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.yard-section-title {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+
+.yard-section-title h2 {
+  margin-top: 18px;
+  font-size: clamp(2.3rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.yard-section-title > p:last-child {
+  max-width: 540px;
+  margin: 18px auto 0;
+  color: #555;
+  line-height: 1.7;
+}
+
+.yard-memory-stage {
+  margin-top: 85px;
+  min-height: 410px;
+}
+
+.yard-memory-arc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.yard-memory-card {
+  width: 31%;
+  max-width: 340px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 15px 35px #0002;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.yard-memory-image {
+  position: relative;
+  height: 235px;
+}
+
+.yard-memory-info {
+  padding: 20px;
+}
+
+.yard-memory-info h3 {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.yard-memory-info p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.yard-memory-card-1 {
+  transform: translateY(30px) rotate(-7deg);
+}
+
+.yard-memory-card-2 {
+  transform: translateY(-25px);
+}
+
+.yard-memory-card-3 {
+  transform: translateY(30px) rotate(7deg);
+}
+
+.yard-memory-card:hover {
+  transform: translateY(-25px) rotate(0deg) scale(1.03);
+  box-shadow: 0 20px 45px #0002;
+}
+
+.yard-memory-controls {
+  display: none;
+}
+
+.yard-memories-bottom {
+  margin-top: 45px;
+  text-align: center;
+}
+
+.yard-memories-bottom p {
+  font-family: Georgia, serif;
+  font-size: clamp(1.2rem, 2.3vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ==================================
+   FAQ
+================================== */
+
+
+/* ==========================================
+   BIGGER'S YARD - FINAL FAQ DESIGN
+========================================== */
+
+.yard-faq {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 90px 20px 105px;
+  background: #F5F2EC;
+}
+
+.yard-faq-container {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* RED QUESTION ICON */
+
+.yard-faq-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 22px;
+  border: 1.5px solid #FF0000;
+  border-radius: 50%;
+  color: #FF0000;
+  background: transparent;
+}
+
+/* FAQ LABEL WITH SIDE LINES */
+
+.yard-faq-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 17px;
+}
+
+.yard-faq-label > span:nth-child(2) {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  color: #111111;
+}
+
+.yard-faq-line {
+  width: 65px;
+  height: 1.5px;
+  background: #111111;
+}
+
+/* MAIN HEADING */
+
+.yard-faq-heading {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  color: #111111;
+}
+
+/* DESCRIPTION */
+
+.yard-faq-description {
+  margin: 15px auto 0;
+  color: #555555;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* QUESTIONS - LINES ONLY */
+
+.yard-faq-list {
+  margin-top: 45px;
+  text-align: left;
+}
+
+.yard-faq-item {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid #BDB5AA;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.yard-faq-item:first-child {
+  border-top: 1px solid #BDB5AA;
+}
+
+/* QUESTION ROW */
+
+.yard-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 4px;
+  list-style: none;
+  cursor: pointer;
+  color: #111111;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.yard-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.yard-faq-item summary::marker {
+  content: "";
+}
+
+/* RED ARROW */
+
+.yard-faq-arrow {
+  flex-shrink: 0;
+  color: #FF0000;
+  stroke: #FF0000;
+  transition: transform 0.3s ease;
+}
+
+/* ARROW POINTS UP WHEN OPEN */
+
+.yard-faq-item[open] .yard-faq-arrow {
+  transform: rotate(180deg);
+}
+
+/* ANSWER */
+
+.yard-faq-item p {
+  margin: 0;
+  padding: 0 35px 23px 4px;
+  color: #555555;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .yard-faq {
+    padding: 70px 20px 85px;
+  }
+
+  .yard-faq-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 18px;
+  }
+
+  .yard-faq-label {
+    gap: 13px;
+  }
+
+  .yard-faq-line {
+    width: 45px;
+  }
+
+  .yard-faq-heading {
+    font-size: 2.15rem;
+  }
+
+  .yard-faq-description {
+    font-size: 14px;
+  }
+
+  .yard-faq-list {
+    margin-top: 32px;
+  }
+
+  .yard-faq-item summary {
+    padding: 21px 2px;
+    font-size: 15px;
+  }
+
+  .yard-faq-item p {
+    padding: 0 25px 20px 2px;
+    font-size: 14px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .yard-faq-arrow {
+    transition: none;
+  }
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+.yard-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 45px 20px;
+  background: #f7f7f7;
+  text-align: center;
+}
+
+.yard-footer p {
+  font-weight: 800;
+}
+
+.yard-footer span {
+  font-size: 12px;
+  color: #777;
+}
+
+/* ==================================
+   TABLET
+================================== */
+
+@media (max-width: 1050px) {
+  .yard-desktop-nav {
+    gap: 18px;
+  }
+
+  .yard-nav-inner {
+    padding-inline: 22px;
+  }
+
+  .yard-hero-container {
+    gap: 18px;
+    padding-inline: 22px;
+  }
+
+  .yard-hero-heading {
+    font-size: clamp(2.5rem, 4.1vw, 3.6rem);
+  }
+}
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 850px) {
+  .yard-nav-inner {
+    min-height: 75px;
+    padding: 9px 15px;
+  }
+
+  .yard-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .yard-desktop-nav {
+    display: none;
+  }
+
+  .yard-menu-button {
+    display: flex;
+  }
+
+  .yard-nav-book {
+    padding: 12px;
+    font-size: 11px;
+  }
+
+  .yard-nav-book svg {
+    display: none;
+  }
+
+  .yard-hero-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 72px 22px 105px;
+  }
+
+  .yard-hero-content {
+    order: 1;
+  }
+
+  .yard-hero-image-column {
+    order: 2;
+  }
+
+  .yard-hero-heading {
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .yard-hero-art {
+    max-width: 460px;
+  }
+}
+
+/* ==================================
+   SMALL MOBILE
+================================== */
+
+@media (max-width: 600px) {
+  .yard-nav-inner {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+
+  .yard-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .yard-nav-book {
+    padding: 11px 10px;
+    font-size: 10px;
+  }
+
+  .yard-menu-button {
+    width: 39px;
+    height: 39px;
+  }
+
+  .yard-hero-container {
+    padding: 67px 18px 90px;
+    gap: 24px;
+  }
+
+  .yard-hero-heading {
+    font-size: clamp(2rem, 8.5vw, 3rem);
+  }
+
+  .yard-heading-highlight {
+    margin-top: 6px;
+    padding: 8px 12px 11px;
+    border-radius: 12px;
+  }
+
+  /* CAP DOES NOT COVER CH */
+  .yard-santa-cap {
+    width: 0.9em;
+    left: 0;
+    bottom: calc(100% + 0.03em);
+  }
+
+  .yard-city {
+    margin-top: 14px;
+    font-size: 1.05rem;
+  }
+
+  /* DATE AND VENUE SIDE BY SIDE */
+  .yard-event-info {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      1px
+      minmax(0, 1.1fr);
+    gap: 9px;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .yard-info-item {
+    gap: 6px;
+  }
+
+  .yard-info-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .yard-info-item strong {
+    font-size: 0.81rem;
+  }
+
+  .yard-info-item span {
+    font-size: 0.69rem;
+  }
+
+  .yard-info-divider {
+    height: 42px;
+  }
+
+  .yard-book-button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 24px;
+    padding: 13px 10px;
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .yard-main-photo {
+    border-width: 5px;
+  }
+
+  .yard-orbit-image {
+    border-width: 3px;
+  }
+
+  .yard-black-wave {
+    height: 50px;
+  }
+
+  .yard-about {
+    padding: 55px 20px;
+  }
+
+  .yard-memories {
+    padding: 65px 0 70px;
+  }
+
+  .yard-section-title {
+    padding-inline: 20px;
+  }
+
+  .yard-memory-stage {
+    position: relative;
+    height: 365px;
+    min-height: 0;
+    margin-top: 40px;
+  }
+
+  .yard-memory-arc {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+
+  .yard-memory-card {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    width: 76vw;
+    max-width: 300px;
+    opacity: 0.7;
+    transform:
+      translateX(calc(-50% + var(--mobile-offset) * 76vw))
+      translateY(18px)
+      rotate(calc(var(--mobile-offset) * 7deg));
+  }
+
+  .yard-memory-card.yard-memory-active {
+    z-index: 3;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) rotate(0);
+  }
+
+  .yard-memory-image {
+    height: 205px;
+  }
+
+  .yard-memory-info {
+    padding: 15px;
+  }
+
+  .yard-memory-info h3 {
+    font-size: 17px;
+  }
+
+  .yard-memory-info p {
+    font-size: 13px;
+  }
+
+  .yard-memory-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 10px;
+  }
+
+  .yard-memory-controls > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: white;
+  }
+
+  .yard-memory-controls > button:disabled {
+    opacity: 0.35;
+  }
+
+  .yard-memory-indicators {
+    display: flex;
+    gap: 7px;
+  }
+
+  .yard-memory-indicators button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+  }
+
+  .yard-memory-indicators button.active {
+    width: 22px;
+    border-radius: 8px;
+    background: black;
+  }
+
+  .yard-memories-bottom {
+    margin: 25px 20px 0;
+  }
+}
+
+@media (max-width: 370px) {
+  .yard-hero-heading {
+    font-size: 1.95rem;
+  }
+
+  .yard-info-item strong {
+    font-size: 0.76rem;
+  }
+}
+
+/* ==================================
+   REDUCED MOTION
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .yard-photo-orbit,
+  .yard-orbit-image {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+/* ==========================================
+   BIGGER'S YARD
+   RESPONSIVE LAYOUT AND PHOTO GALLERIES
+========================================== */
+
+.yard-site {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.yard-hero-container,
+.yard-about-container,
+.by-memories-container,
+.yard-faq-container {
+  min-width: 0;
+}
+
+/* ==========================================
+   RESPONSIVE HERO
+========================================== */
+
+.yard-hero-container {
+  width: min(100%, 1280px);
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  gap: clamp(16px, 2.4vw, 38px);
+
+  padding:
+    clamp(45px, 5vw, 72px)
+    clamp(20px, 3vw, 38px)
+    105px;
+}
+
+.yard-hero-heading {
+  font-size: clamp(2rem, 3.6vw, 3.85rem);
+  line-height: 1.09;
+}
+
+.yard-heading-line {
+  white-space: normal;
+}
+
+.yard-heading-highlight {
+  display: inline-block;
+  max-width: 100%;
+  font-size: clamp(1.35rem, 2.8vw, 3.25rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.14;
+}
+
+.yard-event-info {
+  align-items: stretch;
+  gap: clamp(10px, 1.6vw, 20px);
+}
+
+.yard-info-item {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.yard-info-item > div {
+  min-width: 0;
+}
+
+.yard-info-item strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(0.78rem, 1vw, 1rem);
+}
+
+.yard-info-item span {
+  overflow-wrap: anywhere;
+}
+
+.yard-info-item:last-child {
+  flex: 1;
+}
+
+.yard-info-divider {
+  height: auto;
+  min-height: 48px;
+}
+
+.yard-hero-art {
+  width: min(100%, 520px);
+}
+
+.yard-santa-cap {
+  bottom: 85%;
+}
+
+/* ==========================================
+   CONSISTENT SECTION SPACING
+========================================== */
+
+.yard-about {
+  padding:
+    clamp(62px, 8vw, 100px)
+    20px
+    clamp(72px, 8vw, 110px);
+}
+
+.yard-about-editorial {
+  margin-top: clamp(36px, 5vw, 65px);
+}
+
+.yard-about-story p {
+  max-width: 100%;
+}
+
+.by-memories {
+  padding:
+    clamp(55px, 6vw, 85px)
+    20px
+    clamp(72px, 8vw, 105px);
+}
+
+.yard-faq {
+  padding:
+    clamp(65px, 7vw, 90px)
+    20px
+    clamp(70px, 8vw, 105px);
+}
+
+/* ==========================================
+   CLICKABLE EDITION CARDS
+========================================== */
+
+.by-gallery-item {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+}
+
+.by-gallery-item:focus-visible {
+  outline: 3px solid #ff0000;
+  outline-offset: 8px;
+  border-radius: 22px;
+}
+
+.by-gallery-photo {
+  display: block;
+}
+
+.by-gallery-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(0, 0, 0, 0.68)
+  );
+
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.by-gallery-hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.by-gallery-item:hover .by-gallery-hover,
+.by-gallery-item:focus-visible .by-gallery-hover {
+  opacity: 1;
+}
+
+.by-edition-label {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.by-gallery-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 10px;
+  color: #777777;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.by-gallery-hint svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==========================================
+   PHOTO GALLERY OVERLAY
+========================================== */
+
+.by-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: grid;
+  place-items: center;
+
+  overflow-y: auto;
+  padding: 16px;
+
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+.by-lightbox {
+  width: min(100%, 1060px);
+  max-height: calc(100dvh - 32px);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+
+  background: #111111;
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+}
+
+.by-lightbox-top {
+  padding: 19px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.by-lightbox-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  color: #ff6464;
+}
+
+.by-lightbox-top h3 {
+  margin: 5px 0 0;
+  font-size: clamp(17px, 2.5vw, 25px);
+  font-weight: 900;
+}
+
+.by-lightbox-close,
+.by-lightbox-control {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(25, 25, 25, 0.8);
+  color: #ffffff;
+
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+.by-lightbox-close {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+}
+
+.by-lightbox-close svg,
+.by-lightbox-control svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.by-lightbox-stage {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  height: min(62dvh, 640px);
+  background: #080808;
+}
+
+.by-lightbox-main-image {
+  object-fit: contain;
+}
+
+.by-lightbox-control {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.by-lightbox-prev {
+  left: 12px;
+}
+
+.by-lightbox-next {
+  right: 12px;
+}
+
+.by-lightbox-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 12px 20px 16px;
+
+  font-size: 12px;
+  color: #bbbbbb;
+}
+
+.by-lightbox-thumbs {
+  display: flex;
+  gap: 9px;
+
+  max-width: 78%;
+  overflow-x: auto;
+  padding: 3px;
+}
+
+.by-lightbox-thumb {
+  position: relative;
+
+  width: 58px;
+  height: 46px;
+  flex: 0 0 58px;
+
+  border: 2px solid transparent;
+  border-radius: 7px;
+
+  overflow: hidden;
+  cursor: pointer;
+  background: #222222;
+}
+
+.by-lightbox-thumb.active {
+  border-color: #ff3030;
+}
+
+.by-lightbox button:focus-visible {
+  outline: 2px solid #ff7777;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1000px) and (min-width: 851px) {
+  .yard-hero-container {
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 0.9fr);
+  }
+
+  .yard-event-info {
+    flex-wrap: wrap;
+  }
+
+  .yard-info-divider {
+    display: none;
+  }
+
+  .yard-info-item:last-child {
+    flex-basis: 100%;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 850px) {
+  .yard-hero-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding:
+      clamp(45px, 7vw, 70px)
+      22px
+      95px;
+  }
+
+  .yard-hero-content {
+    order: 1;
+    width: min(100%, 630px);
+    margin-inline: auto;
+  }
+
+  .yard-hero-image-column {
+    order: 2;
+    width: min(100%, 500px);
+    margin-inline: auto;
+  }
+
+  .yard-hero-heading {
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .yard-heading-highlight {
+    font-size: clamp(2.1rem, 6vw, 3.55rem);
+  }
+
+  .yard-event-info {
+    flex-wrap: wrap;
+  }
+
+  .yard-info-item:last-child {
+    flex: 1;
+  }
+
+  .yard-about-editorial {
+    gap: 30px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .yard-hero-container {
+    padding: 50px 18px 82px;
+    gap: 22px;
+  }
+
+  .yard-hero-heading {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .yard-heading-highlight {
+    font-size: clamp(1.6rem, 7.2vw, 2.5rem);
+    padding: 8px 11px 11px;
+  }
+
+  .yard-santa-cap {
+    bottom: 85%;
+  }
+
+  .yard-event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 19px;
+  }
+
+  .yard-info-divider {
+    display: none;
+  }
+
+  .yard-info-item {
+    gap: 10px;
+  }
+
+  .yard-info-item strong {
+    font-size: 0.91rem;
+    line-height: 1.4;
+  }
+
+  .yard-info-item span {
+    font-size: 0.78rem;
+  }
+
+  .yard-info-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .yard-book-button {
+    width: 100%;
+    margin-top: 22px;
+  }
+
+  .yard-hero-art {
+    width: min(90%, 370px);
+  }
+
+  .yard-about {
+    padding: 65px 18px 75px;
+  }
+
+  .yard-about-photo {
+    transform: rotate(-1deg);
+  }
+
+  .yard-about-story {
+    padding-top: 15px;
+  }
+
+  .by-memories {
+    padding: 66px 0 77px;
+  }
+
+  .by-gallery {
+    gap: 14px;
+  }
+
+  .by-gallery-item {
+    flex-basis: 78vw;
+  }
+
+  .by-gallery-photo {
+    height: clamp(190px, 60vw, 270px);
+  }
+
+  .by-gallery-hover {
+    opacity: 1;
+
+    background: linear-gradient(
+      180deg,
+      transparent 60%,
+      rgba(0, 0, 0, 0.6)
+    );
+
+    align-items: flex-end;
+    padding-bottom: 17px;
+  }
+
+  .by-edition-label {
+    font-size: 13px;
+  }
+
+  .yard-faq {
+    padding: 70px 18px 80px;
+  }
+
+  .by-lightbox-backdrop {
+    padding: 8px;
+  }
+
+  .by-lightbox {
+    max-height: calc(100dvh - 16px);
+    border-radius: 15px;
+  }
+
+  .by-lightbox-top {
+    padding: 14px;
+  }
+
+  .by-lightbox-stage {
+    height: min(62dvh, 500px);
+  }
+
+  .by-lightbox-bottom {
+    padding: 12px 13px;
+  }
+
+  .by-lightbox-control {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
+@media (max-width: 380px) {
+  .yard-hero-heading {
+    font-size: clamp(1.95rem, 8.2vw, 2.2rem);
+  }
+
+  .yard-heading-highlight {
+    font-size: clamp(1.35rem, 7vw, 1.65rem);
+  }
+
+  .yard-city {
+    font-size: 0.95rem;
+  }
+
+  .yard-about-heading {
+    font-size: 1.9rem;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .by-gallery-item,
+  .by-gallery-img,
+  .by-gallery-hover {
+    transition: none !important;
+  }
 }
