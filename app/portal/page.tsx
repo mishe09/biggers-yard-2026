@@ -219,7 +219,7 @@ export default function GuestPortal() {
                   {[
                     ["Full name", overview?.name],
                     ["Email", overview?.email],
-                    ["Nickname", overview?.profile?.username],
+                    ["Username", overview?.profile?.username],
                     ["WhatsApp", overview?.profile?.whatsapp],
                     ["Instagram", overview?.profile?.instagram],
                     [
